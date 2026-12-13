@@ -2,13 +2,21 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HousekeeperController;
 use App\Http\Controllers\InventarisController;
+use App\Http\Controllers\KamarController;
+use App\Http\Controllers\PenghuniController;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes - Sistem Inventaris Kos dengan Role-Based Access Control
+| Web Routes - Sistem Manajemen Kos & Properti
 |--------------------------------------------------------------------------
 */
+
+// ===== HALAMAN PUBLIK (LANDING PAGE & KATALOG KAMAR) =====
+Route::get('/', [KamarController::class, 'index'])->name('home');
+Route::get('/kamar', [KamarController::class, 'index'])->name('kamar.index');
+Route::get('/kamar/detail', [KamarController::class, 'detail'])->name('kamar.detail');
 
 // ===== AUTENTIKASI (GUEST) =====
 Route::middleware('guest')->group(function () {
@@ -24,19 +32,17 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 
 // ===== FITUR APLIKASI (AUTH TERPROTEKSI) =====
 Route::middleware('auth')->group(function () {
+    // Master Kamar (Admin)
+    Route::get('/kamar/kelola', [KamarController::class, 'admin'])->name('kamar.admin');
+    Route::resource('kamar', KamarController::class)->except(['index', 'show']);
 
-    // Redirect root ke halaman inventaris
-    Route::get('/', function () {
-        return redirect()->route('inventaris.index');
-    });
+    // Data Penghuni
+    Route::resource('penghuni', PenghuniController::class)->except(['show']);
 
-    // Resource Route untuk CRUD Inventaris
-    // GET    /inventaris           -> index   (Admin, Staff, Penyewa)
-    // GET    /inventaris/create    -> create  (Admin, Staff)
-    // POST   /inventaris           -> store   (Admin, Staff)
-    // GET    /inventaris/{id}/edit -> edit    (Admin, Staff)
-    // PUT    /inventaris/{id}      -> update  (Admin, Staff)
-    // DELETE /inventaris/{id}      -> destroy (Khusus Admin)
+    // Housekeeper
+    Route::resource('housekeepers', HousekeeperController::class)->except(['show']);
+
+    // Inventaris Aset Kos
     Route::resource('inventaris', InventarisController::class)
         ->parameters(['inventaris' => 'inventaris'])
         ->except(['show']);

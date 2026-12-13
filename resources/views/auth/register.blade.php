@@ -241,6 +241,11 @@
                     Masuk di sini <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
+            <div class="text-center mt-2">
+                <a href="{{ route('home') }}" class="text-muted small text-decoration-none">
+                    <i class="bi bi-arrow-left me-1"></i> Kembali ke Beranda
+                </a>
+            </div>
         </form>
 
     </div>

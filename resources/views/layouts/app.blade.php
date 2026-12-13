@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sistem Manajemen Inventaris Aset Kos - Kelola dan pantau seluruh aset properti kos Anda dengan mudah.">
-    <title>@yield('title', 'Dashboard') - Inventaris Kos</title>
+    <meta name="description" content="Sistem Manajemen Kos & Properti - Kelola kamar, penghuni, housekeeper, dan inventaris kos.">
+    <title>@yield('title', 'Dashboard') - Sistem Manajemen Kos</title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -21,13 +21,20 @@
             --sidebar-width: 260px;
             --accent: #3d4afe;
             --accent-light: #e8eaff;
+            --brand: #0f766e;
+            --brand-soft: #ccfbf1;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --bg: #f0f2f8;
         }
 
         * { box-sizing: border-box; }
 
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: #f0f2f8;
+            background-color: var(--bg);
+            color: var(--ink);
             margin: 0;
             padding: 0;
         }
@@ -45,6 +52,7 @@
             display: flex;
             flex-direction: column;
             overflow-y: auto;
+            transition: transform 0.25s ease;
         }
 
         .sidebar-brand {
@@ -85,7 +93,7 @@
         }
 
         .sidebar-nav .nav-label {
-            color: #4a5060;
+            color: #6c7585;
             font-size: 0.7rem;
             font-weight: 600;
             letter-spacing: 1px;
@@ -99,7 +107,7 @@
             color: #9ba3b2;
             padding: 10px 12px;
             border-radius: 8px;
-            margin-bottom: 2px;
+            margin-bottom: 4px;
             font-weight: 500;
             font-size: 0.9rem;
             display: flex;
@@ -132,7 +140,7 @@
         }
 
         .sidebar-footer p {
-            color: #4a5060;
+            color: #6c7585;
             font-size: 0.72rem;
             margin: 0;
             text-align: center;
@@ -211,12 +219,102 @@
             to   { opacity: 1; transform: translateY(0); }
         }
 
-        /* ===== CARDS ===== */
+        /* ===== CARDS & SHARED MODULE COMPONENTS ===== */
         .card {
             border: none;
             border-radius: 14px;
             box-shadow: 0 2px 12px rgba(0,0,0,0.06);
         }
+
+        .card-clean {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.1rem 1.25rem;
+        }
+
+        .stat .stat-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .stat-num {
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: .82rem;
+            color: var(--muted);
+        }
+
+        .btn-brand {
+            background: var(--brand);
+            color: #fff;
+            border: 0;
+            border-radius: 10px;
+            padding: .55rem 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-brand:hover {
+            background: #0b5f59;
+            color: #fff;
+        }
+
+        .table .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--brand-soft);
+            color: var(--brand);
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .pill {
+            padding: .25rem .65rem;
+            border-radius: 999px;
+            font-size: .75rem;
+            font-weight: 600;
+            white-space: nowrap;
+            display: inline-block;
+        }
+        .pill-pagi { background: #fef3c7; color: #92400e; }
+        .pill-siang { background: #e0f2fe; color: #075985; }
+        .pill-malam { background: #e2e8f0; color: #334155; }
+        .pill-aktif { background: #dcfce7; color: #166534; }
+        .pill-nonaktif { background: #f1f5f9; color: #64748b; }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 9px;
+            border: 1px solid var(--line);
+            background: #fff;
+            color: var(--muted);
+            text-decoration: none;
+        }
+        .icon-btn:hover { background: #f6f8fa; color: var(--ink); }
+        .icon-btn.danger:hover { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
 
         /* ===== BADGE KONDISI ===== */
         .badge-baik {
@@ -289,6 +387,25 @@
         .stat-card:hover {
             transform: translateY(-3px);
         }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .top-navbar {
+                padding: 12px 16px;
+            }
+            .page-content {
+                padding: 18px 16px;
+            }
+        }
     </style>
 
     @stack('styles')
@@ -297,45 +414,59 @@
 <body>
 
 <!-- ===== SIDEBAR ===== -->
-<aside class="sidebar">
+<aside class="sidebar" id="appSidebar">
     <div class="sidebar-brand">
         <div class="brand-logo">🏠</div>
-        <h5>Inventaris Kos</h5>
-        <p>Manajemen Aset & Properti</p>
+        <h5>Kos Manager</h5>
+        <p>Sistem Manajemen Kos &amp; Properti</p>
     </div>
 
     <nav class="sidebar-nav">
         <div class="nav-label">Menu Utama</div>
 
+        <a href="{{ route('home') }}"
+           class="nav-link {{ request()->routeIs('home', 'kamar.index', 'kamar.detail') ? 'active' : '' }}">
+            <i class="bi bi-house-door-fill"></i>
+            <span>Beranda (Publik)</span>
+        </a>
+
+        <a href="{{ route('kamar.admin') }}"
+           class="nav-link {{ request()->routeIs('kamar.admin', 'kamar.create', 'kamar.edit') ? 'active' : '' }}">
+            <i class="bi bi-door-closed-fill"></i>
+            <span>Master Kamar</span>
+        </a>
+
+        <a href="{{ route('penghuni.index') }}"
+           class="nav-link {{ request()->routeIs('penghuni.*') ? 'active' : '' }}">
+            <i class="bi bi-people-fill"></i>
+            <span>Data Penghuni</span>
+        </a>
+
+        <a href="{{ route('housekeepers.index') }}"
+           class="nav-link {{ request()->routeIs('housekeepers.*') ? 'active' : '' }}">
+            <i class="bi bi-person-badge-fill"></i>
+            <span>Housekeeper</span>
+        </a>
+
         <a href="{{ route('inventaris.index') }}"
-           class="nav-link {{ request()->routeIs('inventaris.index') ? 'active' : '' }}">
-            <i class="bi bi-grid-1x2-fill"></i>
-            <span>Data Inventaris</span>
+           class="nav-link {{ request()->routeIs('inventaris.*') ? 'active' : '' }}">
+            <i class="bi bi-box-seam-fill"></i>
+            <span>Inventaris Aset</span>
         </a>
 
         @can('create', App\Models\Inventaris::class)
+        <div class="nav-label" style="margin-top: 20px;">Aksi Cepat</div>
+
         <a href="{{ route('inventaris.create') }}"
            class="nav-link {{ request()->routeIs('inventaris.create') ? 'active' : '' }}">
             <i class="bi bi-plus-circle-fill"></i>
             <span>Tambah Aset Baru</span>
         </a>
         @endcan
-
-        <div class="nav-label" style="margin-top: 20px;">Informasi</div>
-
-        <div class="nav-link" style="cursor: default; opacity: 0.5;">
-            <i class="bi bi-database-fill"></i>
-            <span>db_inventaris_kos</span>
-        </div>
-
-        <div class="nav-link" style="cursor: default; opacity: 0.5;">
-            <i class="bi bi-layers-fill"></i>
-            <span>Laravel + Eloquent</span>
-        </div>
     </nav>
 
     <div class="sidebar-footer">
-        <p>Sistem Manajemen Kos &copy; {{ date('Y') }}<br>Built with Laravel</p>
+        <p>Sistem Manajemen Kos &copy; {{ date('Y') }}<br>Kelompok 7 &bull; Laravel</p>
     </div>
 </aside>
 
@@ -344,10 +475,18 @@
 
     <!-- TOP NAVBAR -->
     <header class="top-navbar">
-        <div class="page-breadcrumb">
-            <i class="bi bi-house-door me-1"></i>
-            Inventaris Kos &rsaquo;
-            <span class="current">@yield('breadcrumb', 'Dashboard')</span>
+        <div class="d-flex align-items-center gap-2">
+            <button type="button"
+                    class="btn btn-outline-secondary btn-sm d-md-none"
+                    onclick="document.getElementById('appSidebar').classList.toggle('show')"
+                    aria-label="Toggle menu">
+                <i class="bi bi-list"></i>
+            </button>
+            <div class="page-breadcrumb">
+                <i class="bi bi-house-door me-1"></i>
+                Kos Manager &rsaquo;
+                <span class="current">@yield('breadcrumb', 'Dashboard')</span>
+            </div>
         </div>
         <div class="navbar-user">
             @auth
@@ -382,18 +521,18 @@
     <main class="page-content">
 
         {{-- FLASH MESSAGE --}}
-        @if(session('flash_success'))
+        @if(session('flash_success') || session('success'))
             <div class="alert alert-success alert-dismissible fade show flash-message shadow-sm" role="alert">
                 <i class="bi bi-check-circle-fill me-2"></i>
-                <strong>Berhasil!</strong> {{ session('flash_success') }}
+                <strong>Berhasil!</strong> {{ session('flash_success') ?? session('success') }}
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         @endif
 
-        @if(session('flash_error'))
+        @if(session('flash_error') || session('error'))
             <div class="alert alert-danger alert-dismissible fade show flash-message shadow-sm" role="alert">
                 <i class="bi bi-exclamation-triangle-fill me-2"></i>
-                <strong>Perhatian!</strong> {{ session('flash_error') }}
+                <strong>Perhatian!</strong> {{ session('flash_error') ?? session('error') }}
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         @endif

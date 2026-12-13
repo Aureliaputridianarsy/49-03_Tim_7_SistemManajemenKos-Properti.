@@ -141,8 +141,8 @@
 <div class="login-card">
     <div class="login-header">
         <div class="brand-icon">🏠</div>
-        <h4>Inventaris Kos</h4>
-        <p>Silakan masuk untuk mengakses fitur sistem</p>
+        <h4>Kos Manager</h4>
+        <p>Sistem Manajemen &amp; Inventaris Kos</p>
     </div>
 
     <div class="login-body">
@@ -212,10 +212,15 @@
                 <i class="bi bi-box-arrow-in-right me-1"></i> Masuk Sekarang
             </button>
 
-            <div class="text-center mb-4">
+            <div class="text-center mb-2">
                 <span class="text-muted small">Belum punya akun?</span>
                 <a href="{{ route('register') }}" class="text-primary small fw-semibold text-decoration-none ms-1">
                     Daftar di sini <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+            <div class="text-center mb-4">
+                <a href="{{ route('home') }}" class="text-muted small text-decoration-none">
+                    <i class="bi bi-arrow-left me-1"></i> Kembali ke Beranda
                 </a>
             </div>
         </form>

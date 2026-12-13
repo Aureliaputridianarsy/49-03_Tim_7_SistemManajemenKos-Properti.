@@ -44,6 +44,9 @@ class DatabaseSeeder extends Seeder
         );
 
         $this->call([
+            KamarSeeder::class,
+            PenghuniSeeder::class,
+            HousekeeperSeeder::class,
             InventarisSeeder::class,
         ]);
     }

@@ -12,6 +12,10 @@ class InventarisSeeder extends Seeder
      */
     public function run(): void
     {
+        if (DB::table('inventaris')->count() > 0) {
+            return;
+        }
+
         DB::table('inventaris')->insert([
             [
                 'nama_aset'   => 'AC Split 1/2 PK',
