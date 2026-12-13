@@ -42,8 +42,12 @@ Route::middleware('auth')->group(function () {
     // Housekeeper
     Route::resource('housekeepers', HousekeeperController::class)->except(['show']);
 
-    // Inventaris Aset Kos
+ // Inventaris Aset Kos
     Route::resource('inventaris', InventarisController::class)
         ->parameters(['inventaris' => 'inventaris'])
         ->except(['show']);
+});
+
+Route::get('/api/kamar', function () {
+    return \App\Models\Kamar::all();
 });
