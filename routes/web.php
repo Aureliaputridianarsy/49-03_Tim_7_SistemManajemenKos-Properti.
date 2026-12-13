@@ -51,3 +51,8 @@ Route::middleware('auth')->group(function () {
 Route::get('/api/kamar', function () {
     return \App\Models\Kamar::all();
 });
+
+// ===== ENDPOINT JSON PUBLIK (TANPA LOGIN) =====
+Route::get('/api/inventaris', function () {
+    return \App\Models\Inventaris::all();
+});
